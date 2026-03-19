@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min Changi | Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+            --secondary-color: #2D3436;
+            --accent-color: #0984E3;
+            --bg-color: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --text-main: #2D3436;
+            --text-muted: #636E72;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        header {
+            background: var(--primary-gradient);
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: -80px auto 100px; /* Slightly more overlap for a deeper card effect */
+            padding: 0 20px;
+            position: relative;
+            z-index: 10; /* Ensures it stays above the header */
+        }
+
+        /* Profile Card */
+        .profile-section {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .profile-info {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: #F1F2F6;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Grid Layout */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Portfolio Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #F1F2F6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            line-height: 1.3;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            background: rgba(9, 132, 227, 0.1);
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        .btn-more {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .btn-more:hover {
+            background: var(--primary-gradient);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 800;
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .profile-section { flex-direction: column; text-align: center; padding: 30px; }
+            .profile-info { justify-content: center; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>민찬기</h1>
+        <p>전기의 에너지와 빅데이터의 융합을 꿈꾸는 개발자</p>
+    </header>
+
+    <div class="container">
+        <!-- Profile Section -->
+        <section class="profile-section">
+            <div class="profile-text">
+                <h2>About Me</h2>
+                <div class="profile-info">
+                    <span class="info-item">지능데이터융합부 빅데이터학과</span>
+                    <span class="info-item">전기공학과 부전공</span>
+                    <span class="info-item">에너지 융합 전문가 지망</span>
+                </div>
+                <p>안녕하세요! 에너지 시스템의 효율을 빅데이터로 해결하고자 노력하고 있습니다. 프로그래밍을 통한 자동화와 데이터 분석에 강점이 있으며, 현재 전기 에너지 도메인 지식을 확장하고 있습니다.</p>
+            </div>
+        </section>
+
+        <h2 class="section-title">Portfolio & Activities</h2>
+
+        <div class="portfolio-grid">
+            <!-- Card 1: Python Study -->
+            <div class="card">
+                <h3>파이썬 자동화 및 데이터 핸들링</h3>
+                <p>win32com 라이브러리를 활용한 Excel 리포트 자동 생성 및 Pandas 기반의 대규모 데이터 처리 기법을 학습하고 실무에 적용했습니다.</p>
+                <div class="tag-container">
+                    <span class="tag">#Python</span>
+                    <span class="tag">#Automation</span>
+                    <span class="tag">#Pandas</span>
+                </div>
+                <a href="https://velog.io/@cksrl0956/posts" target="_blank" class="btn-more">자세히 보기</a>
+            </div>
+
+            <!-- Card 2: LSCP Project -->
+            <div class="card">
+                <h3>서울시 키즈카페 입지 분석 (LSCP)</h3>
+                <p>Location-Allocation 모델을 활용하여 공공 서비스 사각지대를 분석하고, 최적의 입지를 제안하는 프로젝트의 리더를 맡아 수행했습니다.</p>
+                <div class="tag-container">
+                    <span class="tag">#BigData</span>
+                    <span class="tag">#Modeling</span>
+                    <span class="tag">#LSCP</span>
+                </div>
+                <a href="https://velog.io/@cksrl0956/posts" target="_blank" class="btn-more">자세히 보기</a>
+            </div>
+
+            <!-- Card 3: COVID-19 Project -->
+            <div class="card">
+                <h3>다중오믹스 데이터 전처리 파이프라인</h3>
+                <p>대규모 감염병 데이터의 노이즈를 제거하고 표준화하는 자동화 파이프라인을 구축하여 분석의 효율성을 200% 이상 개선했습니다.</p>
+                <div class="tag-container">
+                    <span class="tag">#DataEngineering</span>
+                    <span class="tag">#Bioinformatics</span>
+                </div>
+                <a href="https://velog.io/@cksrl0956/posts" target="_blank" class="btn-more">자세히 보기</a>
+            </div>
+
+            <!-- Card 4: Energy Fusion Study -->
+            <div class="card">
+                <h3>에너지 시스템 & 전자기학 심화</h3>
+                <p>전기공학 도메인 지식을 빅데이터에 접목하기 위해 전자기학 및 전기회로 실험을 통해 실전 데이터를 수집하고 분석하는 과정을 진행 중입니다.</p>
+                <div class="tag-container">
+                    <span class="tag">#Energy</span>
+                    <span class="tag">#ElectricalEng</span>
+                    <span class="tag">#Fusion</span>
+                </div>
+                <a href="https://velog.io/@cksrl0956/posts" target="_blank" class="btn-more">자세히 보기</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Min Changi. Built with Energy & Passion.</p>
+    </footer>
+
+</body>
+</html>
